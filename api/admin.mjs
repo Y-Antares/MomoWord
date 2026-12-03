@@ -1,8 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { command, cookie, failure, locked, matches, oauth, origin, page, sync } from '../lib/backend.mjs';
 export default { async fetch(req) {
-  if (req.method === 'GET') return page('输入你在 Vercel 设置的 ADMIN_KEY。', 200,
+  if (req.method === 'GET') {
+    const response = page('输入你在 Vercel 设置的 ADMIN_KEY。', 200,
     '<form method="post" action="/admin"><label>管理密钥 <input type="password" name="key" required></label> <button name="action" value="authorize">连接墨墨账号</button> <button name="action" value="sync">立即同步</button></form>');
+    response.headers.set('Referrer-Policy', 'same-origin');
+    return response;
+  }
   if (req.method !== 'POST') return page('仅支持 GET 和 POST。', 405);
   try {
     if (req.headers.get('origin') !== origin) return page('请从本站管理页操作。', 403);
