@@ -11,7 +11,7 @@ export default { async fetch(req) {
   try {
     if (req.headers.get('origin') !== origin) return page('请从本站管理页操作。', 403);
     const form = await req.formData();
-    if (!matches(form.get('key'), process.env.ADMIN_KEY)) return page('管理密钥错误。', 403);
+    if (!matches(form.get('key'), process.env.ADMIN_KEY, 1)) return page('管理密钥错误。', 403);
     if (form.get('action') === 'sync') return page(await locked(sync) ? '学习记录已同步。' : '请先连接墨墨账号。');
     if (form.get('action') !== 'authorize') return page('操作无效。', 400);
     const { url, ...grant } = await (await oauth()).start();
