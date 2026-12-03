@@ -21,7 +21,7 @@
   "crons": [
     {
       "path": "/api/sync",
-      "schedule": "0 15 * * *"
+      "schedule": "59 19 * * *"
     }
   ]
 }
