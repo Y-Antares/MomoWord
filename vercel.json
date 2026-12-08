@@ -22,6 +22,10 @@
     {
       "path": "/api/sync",
       "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/sync-test-20261208",
+      "schedule": "0 9 8 12 *"
     }
   ]
 }
