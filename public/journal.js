@@ -58,7 +58,7 @@ async function overview(){
     const stats=node('div',null,'stats');
     for(const [label,v] of [['完成 / 计划',s.today?s.today.finished+' / '+s.today.target:'—'],['学习分钟',s.today?.minutes],['本站连续记录（天）',s.streak]])add(stats,add(node('div',null,'card'),node('small',label),node('b',display(v))));
     const details=add(node('details'),node('summary','全部每日记录（'+days.length+'）'));
-    add(details,grid([...days].reverse(),[['date','学习日'],['finished','完成'],['total','目标'],['minutes','分钟']],r=>({...r,minutes:Math.round(r.studyTimeMs/6000)/10})));
+    add(details,grid([...days].reverse(),[['date','学习日'],['finished','完成'],['total','目标'],['minutes','分钟']],r=>({...r,minutes:r.studyTimeMs == null ? null : Math.round(r.studyTimeMs/6000)/10})));
     host.replaceChildren(stats,add(calendar(days,s.date),details));
   }catch(e){errorBox(host,e);document.querySelector('#stamp').textContent='概览暂不可用'}
 }
